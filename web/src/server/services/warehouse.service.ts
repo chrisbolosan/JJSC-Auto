@@ -43,8 +43,19 @@ export async function getWarehouseOrders(status: 'authorized' | 'shipped') {
 // Marks an order shipped and takes its parts out of inventory.
 // Only flips orders that are still 'authorized', so two workstations can't ship
 // (and email, and deduct stock for) the same order twice.
-// Returns the updated row, or null if the order was missing or already shipped.
 export async function markOrderShipped(id: number) {
+  const { count, error: countError } = await supabaseAdmin
+    .from('order_items')
+    .select('order_id')
+    .eq('order_id', id);
+
+  if (countError) {
+    throw new Error(`db error: ${countError.message}`);
+  }
+  if (!count) {
+    return 'no-items' as const;
+  }
+
   const { data, error } = await supabaseAdmin
     .from('orders')
     .update({ status: 'shipped', shipped_at: new Date().toISOString() })
