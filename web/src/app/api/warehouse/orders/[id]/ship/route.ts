@@ -24,6 +24,13 @@ export async function POST(
     return Response.json({ error: (error as Error).message }, { status: 500 });
   }
 
+  if (shipped === 'no-items') {
+    return Response.json(
+      { error: `order ${orderId} has 0 items and not allowed to be shipped` },
+      { status: 409 },
+    );
+  }
+
   if (!shipped) {
     return Response.json(
       { error: `order ${orderId} not found or already shipped` },
