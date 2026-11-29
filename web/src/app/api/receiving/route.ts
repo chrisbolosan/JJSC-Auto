@@ -18,6 +18,19 @@ export async function POST(request: Request) {
     const part = Number(partNumber);
     const qty = Number(quantity);
 
+    if (!Number.isInteger(part) || part < 1) {
+      return Response.json(
+        { error: 'Part number must be a whole number' },
+        { status: 400 },
+      );
+    }
+    if (!Number.isInteger(qty) || qty < 1) {
+      return Response.json(
+        { error: 'Quantity entered must be a whole number and greater than 0' },
+        { status: 400 },
+      );
+    }
+
     const onHand = await receiveParts(part, qty);
 
     if (onHand === null) {
