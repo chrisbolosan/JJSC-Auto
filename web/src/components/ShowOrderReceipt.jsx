@@ -6,6 +6,7 @@ import { showIndiv } from './customersServer';
 import { useCallback, useEffect, useState } from 'react';
 //import { indivPart } from '@/server/services/order.service';
 import { getOrderDetails } from '@/components/showOrdersReceiptsServer';
+import { fixDecimal } from '@/lib/format';
 
 // orderId: optional, defaults to the ORDER_ID saved at checkout
 // title: heading shown above the order (e.g. "Invoice" in the warehouse)
@@ -81,13 +82,17 @@ export default function ShowOrderReceipt({
                 <span>Orders Summary</span>
               </li>
               <li>
-                <span>Item(s) Subtotal: ${orderDetails.subtotal}</span>
+                <span>
+                  Item(s) Subtotal: {fixDecimal(orderDetails.subtotal)}
+                </span>
               </li>
               <li>
-                <span>Shipping & Handling: ${orderDetails.shipping}</span>
+                <span>
+                  Shipping & Handling: {fixDecimal(orderDetails.shipping)}
+                </span>
               </li>
               <li>
-                <span>Total: ${orderDetails.total}</span>
+                <span>Total: {fixDecimal(orderDetails.total)}</span>
               </li>
             </ul>
           </div>
@@ -105,7 +110,7 @@ export default function ShowOrderReceipt({
                 <span>Qty: {i.quantity}</span>
               </li>
               <li>
-                <span>${(i.price * i.quantity).toFixed(2)}</span>
+                <span>{fixDecimal(i.price * i.quantity)}</span>
               </li>
             </ul>
           </div>
