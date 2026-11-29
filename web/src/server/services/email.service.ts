@@ -1,6 +1,7 @@
 import 'server-only';
 import nodemailer from 'nodemailer';
 import { getOrderById } from './orderDetails.service';
+import { fixDecimal } from '@/lib/format';
 //https://nodemailer.com/smtp/well-known-services
 const user = process.env.GMAIL_USER;
 const pass = process.env.GMAIL_APP_PASSWORD;
@@ -22,9 +23,7 @@ export async function sendEmail(to: string, subject: string, text: string) {
   });
 }
 
-function money(n: number) {
-  return `$${Number(n).toFixed(2)}`;
-}
+const money = fixDecimal;
 
 export async function sendOrderConfirmation(orderId: number, to?: string) {
   const order = await getOrderById(orderId);
