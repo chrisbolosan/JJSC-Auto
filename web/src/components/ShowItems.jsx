@@ -16,6 +16,7 @@ import {
   getCompareBrackets,
 } from './customersServer';
 import { useCallback } from 'react';
+import { fixDecimal } from '@/lib/format';
 //import { indivPart } from '@/server/services/order.service';
 
 export default function ShowItems() {
@@ -100,7 +101,7 @@ export default function ShowItems() {
             >{`${p.description.slice(0, 25)}...`}</span>
             <span>{`x ${getItem(String(p.number))} `}</span>
             <span>
-              ${`${(Number(p.price) * getItem(String(p.number))).toFixed(2)}`}
+              {fixDecimal(Number(p.price) * Number(getItem(String(p.number))))}
             </span>
             <button
               type="button"
@@ -116,16 +117,16 @@ export default function ShowItems() {
 
       <div className="mt-4 border-t flex justify-between border-line">
         <span>Subtotal:</span>
-        <span>${total.toFixed(2)}</span>
+        <span>{fixDecimal(total)}</span>
       </div>
       <div className="flex justify-between border-line">
         <span>Shipping:</span>
-        <span>${shipCharge.toFixed(2)}</span>
+        <span>{fixDecimal(shipCharge)}</span>
       </div>
 
       <p className="mt-4 flex justify-between border-t border-line pt-2 font-semibold">
         <span>Total</span>
-        <span>${(total + shipCharge).toFixed(2)}</span>
+        <span>{fixDecimal(total + Number(shipCharge))}</span>
       </p>
 
       <div className="mt-4">
