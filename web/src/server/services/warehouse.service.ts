@@ -18,7 +18,7 @@ export async function getWarehouseOrders(status: 'authorized' | 'shipped') {
     throw new Error(`db error: ${error.message}`);
   }
 
-  return (data ?? []).map((o) => {
+  const orders = (data ?? []).map((o) => {
     const customer = Array.isArray(o.customers) ? o.customers[0] : o.customers;
     return {
       id: o.id,
@@ -34,6 +34,10 @@ export async function getWarehouseOrders(status: 'authorized' | 'shipped') {
       ),
     };
   });
+
+  return status === 'authorized'
+    ? orders.filter((order) => order.item_count > 0)
+    : orders;
 }
 
 // Marks an order shipped and takes its parts out of inventory.
