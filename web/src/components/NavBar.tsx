@@ -63,7 +63,7 @@ export default function NavBar({
                 className={`block rounded px-3 py-2 text-sm font-semibold uppercase tracking-wide transition-colors ${
                   isActive(link.href)
                     ? 'text-brand'
-                    : 'text-zinc-300 hover:bg-ink-soft hover:text-white'
+                    : 'text-line hover:bg-ink-light hover:text-white'
                 }`}
               >
                 {link.label}
