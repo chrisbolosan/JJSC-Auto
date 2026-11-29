@@ -91,28 +91,32 @@ export default function ShowItems() {
     <div>
       <h2 className="mb-3 text-lg font-semibold">Order summary</h2>
       <ul className="divide-y divide-line">
-        {partDat.map((p) => (
-          <li
-            key={p.number}
-            className="flex items-center justify-between gap-2 py-1"
-          >
-            <span
-              title={p.description}
-            >{`${p.description.slice(0, 25)}...`}</span>
-            <span>{`x ${getItem(String(p.number))} `}</span>
-            <span>
-              {fixDecimal(Number(p.price) * Number(getItem(String(p.number))))}
-            </span>
-            <button
-              type="button"
-              onClick={() => removeLine(p.number)}
-              className="text-xs error-text underline hover:no-underline"
-              aria-label={`Remove ${p.description} from cart`}
-            >
-              Remove
-            </button>
-          </li>
-        ))}
+        {partDat.map((p) => {
+          const qty = Number(getItem(String(p.number)));
+          return (
+            <li key={p.number} className="flex gap-3 py-3">
+              <img src={p.pictureURL} alt="" className="w-12 shrink-0" />
+              <div className="flex-1">
+                <div className="flex justify-between gap-2">
+                  <span>{p.description}</span>
+                  <span>{fixDecimal(p.price * qty)}</span>
+                </div>
+                <div className="flex justify-between text-sm text-metal">
+                  <span>
+                    Qty {qty} × {fixDecimal(p.price)}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => removeLine(p.number)}
+                    className="error-text underline"
+                  >
+                    Remove
+                  </button>
+                </div>
+              </div>
+            </li>
+          );
+        })}
       </ul>
 
       <div className="mt-4 border-t flex justify-between border-line">

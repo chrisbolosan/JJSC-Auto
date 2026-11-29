@@ -1,4 +1,3 @@
-// import { it } from 'node:test';
 import { supabaseAdmin } from '../db/supabase';
 
 export async function addOrder(
@@ -27,7 +26,6 @@ export async function addOrder(
   const val = data.find((item) => item.id);
 
   return val;
-  //return something?
 }
 
 //KEEP NOTE, MAY HAVEN TO CHANGE DATABASE ORDERITEM PRICE SINCE I HAVE IT SET AS QTY * PRICE
@@ -44,14 +42,12 @@ export async function addOrderItem(order: number, part: number, qty: number) {
   const val = priceDat.find((item) => item.price);
   const totalPrice = Number(val?.price); //qty *
 
-  const { data, error } = await supabaseAdmin
-    .from('order_items')
-    .insert({
-      order_id: order,
-      part_number: part,
-      quantity: qty,
-      price: totalPrice,
-    });
+  const { data, error } = await supabaseAdmin.from('order_items').insert({
+    order_id: order,
+    part_number: part,
+    quantity: qty,
+    price: totalPrice,
+  });
 
   if (error) {
     throw new Error(`db error: ${error.message}`);
@@ -200,7 +196,6 @@ export async function finalizeOrder(orderNum: number, subtotal: number) {
   const ship = order[0].shipping;
   const total = ship + subtotal;
 
-
   const { data: totalDat, error: totErr } = await supabaseAdmin
     .from('orders')
     .update({ total: total })
@@ -231,5 +226,6 @@ export async function indivPart(partNum: number) {
     description: data.description,
     price: data.price,
     weight: data.weight,
+    pictureURL: data.pictureURL,
   };
 }
