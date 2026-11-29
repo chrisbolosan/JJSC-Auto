@@ -46,7 +46,7 @@ export async function getWarehouseOrders(status: 'authorized' | 'shipped') {
 export async function markOrderShipped(id: number) {
   const { count, error: countError } = await supabaseAdmin
     .from('order_items')
-    .select('order_id')
+    .select('order_id', { count: 'exact', head: true })
     .eq('order_id', id);
 
   if (countError) {
