@@ -1,5 +1,6 @@
 import Card from '@/components/Card';
 import UpdateItem from '@/components/UpdateItem';
+import { fixDecimal } from '@/lib/format';
 
 export default function ProductCard({ product }) {
   return (
@@ -7,7 +8,7 @@ export default function ProductCard({ product }) {
       <Card title={product.description} showImage image={product.pictureURL}>
         <p className="text-sm text-metal">Part #{product.number}</p>
         <p className="mt-2 text-lg font-black text-ink">
-          ${product.price.toFixed(2)}
+          {fixDecimal(product.price)}
         </p>
         <p className="text-sm text-metal">{product.weight} lbs</p>
         <p

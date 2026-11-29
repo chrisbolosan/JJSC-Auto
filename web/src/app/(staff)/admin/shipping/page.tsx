@@ -19,6 +19,7 @@ to figure out the layout of how my html structure should look like when it comes
 'use client';
 import { useState, useEffect } from 'react';
 import { Tables } from '@/server/types/database.types';
+import { fixDecimal } from '@/lib/format';
 
 type Bracket = Tables<'shipping_brackets'>;
 
@@ -209,7 +210,7 @@ export default function ShippingPage() {
                         }
                       />
                     ) : (
-                      `$${bracket.shipping_charge}`
+                      fixDecimal(bracket.shipping_charge)
                     )}
                   </td>
 

@@ -21,6 +21,7 @@ with a search panel and a details section for the selected order
 'use client';
 import { useEffect, useRef, useState } from 'react';
 import ReturnButton from '@/components/returnButton';
+import { fixDecimal } from '@/lib/format';
 
 export type OrderData = {
   id: number;
@@ -64,7 +65,7 @@ const STATUSES = [
   { label: 'Delivered', value: 'delivery' },
 ];
 
-const money = (n: number | null | undefined) => `$${Number(n ?? 0).toFixed(2)}`;
+const money = fixDecimal;
 
 // Shows the full details of one order. The parent gives it key={id}, so picking
 // a different order remounts this component with fresh state (no resets needed).
@@ -400,15 +401,15 @@ export default function OrdersPage() {
                             setSelectedId(o.id);
                           }
                         }}
-                        className={`cursor-pointer border-b border-line hover:bg-gray-100 ${
-                          selectedId === o.id ? 'bg-blue-50' : ''
+                        className={`cursor-pointer border-b border-line hover:bg-surface ${
+                          selectedId === o.id ? 'row-selected' : ''
                         }`}
                       >
                         <td>ORD-{o.id}</td>
                         <td>{o.customer_name}</td>
                         <td>{new Date(o.created_at).toLocaleDateString()}</td>
                         <td>{o.item_count}</td>
-                        <td>${o.total.toFixed(2)}</td>
+                        <td>{money(o.total)}</td>
                         <td>{o.status}</td>
                       </tr>
                     ))}

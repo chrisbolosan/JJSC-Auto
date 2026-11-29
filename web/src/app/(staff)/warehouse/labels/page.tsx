@@ -202,7 +202,7 @@ export default function WarehouseLabelsPage() {
                       type="button"
                       onClick={() => setSelectedId(o.id)}
                       className={`w-full border-t border-line px-3 py-2 text-left text-sm hover:bg-surface ${
-                        selectedId === o.id ? 'bg-blue-50 font-semibold' : ''
+                        selectedId === o.id ? 'row-selected' : ''
                       }`}
                     >
                       <div className="flex justify-between">
@@ -432,7 +432,7 @@ function PackingList({ order }: { order: OrderDetails }) {
         </thead>
         <tbody>
           {order.items.map((i) => (
-            <tr key={i.part_number} className="border-b border-gray-400">
+            <tr key={i.part_number} className="border-b border-metal">
               <td className="py-2 pr-2">☐</td>
               <td className="py-2 pr-2 font-bold">{i.quantity}</td>
               <td className="py-2 pr-2">{i.part_number}</td>
