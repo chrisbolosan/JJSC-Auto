@@ -1,7 +1,5 @@
 import cardAuth from '@/components/cardAuth';
-import { getFullCart } from '@/app/api/utils/localStorage';
 import ShowItems from '@/components/ShowItems';
-import { getAllProducts } from '@/server/services/catalog.service';
 import { Suspense } from 'react';
 
 export const metadata = { title: 'Checkout' };
@@ -22,10 +20,6 @@ function Field({ label, name, type = 'text', autoComplete, pattern }) {
 }
 
 export default function CheckoutPage() {
-  const items = getFullCart();
-
-  const subtotal = items.reduce((sum, p) => sum + p.price, 0);
-
   return (
     <main>
       <div className="page">

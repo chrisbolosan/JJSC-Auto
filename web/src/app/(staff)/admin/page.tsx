@@ -20,7 +20,6 @@ with a search panel and a details section for the selected order
 */
 'use client';
 import { useEffect, useRef, useState } from 'react';
-import ReturnButton from '@/components/returnButton';
 import { fixDecimal } from '@/lib/format';
 
 export type OrderData = {
