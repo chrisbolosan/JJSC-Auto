@@ -1,8 +1,8 @@
-const spokes = [0, 70, 140, 210, 280];
+const spokes = [0, 72, 144, 216, 288];
 
 export default function SpinningWheel() {
   return (
-    <svg viewBox="0 0 200 200" className="w-full">
+    <svg viewBox="0 0 200 200" className="w-full motion-safe:animate-tire">
       <circle cx="100" cy="100" r="96" className="fill-ink"></circle>
       <circle
         cx="100"
@@ -28,6 +28,16 @@ export default function SpinningWheel() {
         />
       ))}
       <circle cx="100" cy="100" r="25" className="fill-brand"></circle>
+      {spokes.map((s) => (
+        <circle
+          key={s}
+          cx="100"
+          cy="80"
+          r="3"
+          transform={`rotate (${s} 100 100)`}
+          className="fill-ink"
+        ></circle>
+      ))}
     </svg>
   );
 }
