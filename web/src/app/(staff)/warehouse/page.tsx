@@ -68,6 +68,8 @@ export default function WarehousePage() {
           Warehouse Inventory
         </h1>
 
+        <a className="btn-secondary mt-4">Export CSV</a>
+
         <nav aria-label="Categories" className="mt-4 flex flex-wrap gap-2">
           {['all', ...categories].map((c) => (
             <button
