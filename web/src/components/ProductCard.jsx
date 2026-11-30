@@ -16,9 +16,13 @@ export default function ProductCard({ product }) {
         <p
           className={`mt-1 text-sm font-semibold ${product.quantity > 0 ? 'text-ok' : 'error-text'}`}
         >
-          {product.quantity > 0
+          {product.quantity > 6
             ? `${product.quantity} in stock`
-            : 'out of stock'}
+            : product.quantity > 0
+            ? `${product.quantity} in stock` : 'out of stock'}
+          <br></br>
+
+          {6 > product.quantity & product.quantity > 0 ? `low stock` : ''}
         </p>
         <div className="mt-auto flex flex-col gap-2 pt-3">
           <UpdateItem
