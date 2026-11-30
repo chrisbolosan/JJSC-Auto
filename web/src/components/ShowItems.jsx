@@ -87,6 +87,10 @@ export default function ShowItems() {
     }
   }
 
+  if(total > 250){
+    shipCharge = 0;
+  }
+
   return (
     <div>
       <h2 className="mb-3 text-lg font-semibold">Order summary</h2>
