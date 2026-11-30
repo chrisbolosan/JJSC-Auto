@@ -7,7 +7,7 @@ drop table if exists
   public."INVENTORY",
   public."CUSTOMER",
   public."SHIPPING_BRACKET",
-  public."LEGACY"
+  public."LEGACY",
   public.parts,
   public.inventory,
   public.part_categories,
@@ -15,7 +15,7 @@ drop table if exists
   public.orders,
   public.order_items,
   public.shipping_brackets,
-  public.receiving_log,
+  public.receiving_log
 cascade;
 
 -- legacy
