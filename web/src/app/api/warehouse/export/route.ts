@@ -3,7 +3,7 @@ import { getAllWarehouse } from '@/server/services/inventory.service';
 export async function GET() {
   try {
     const parts = await getAllWarehouse();
-    let csv = 'Part number, description, ';
+    const csv = 'Part number, description, ';
     return new Response(csv, {
       headers: {
         'Content-Type': 'text/csv',
