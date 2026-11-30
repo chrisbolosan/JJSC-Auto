@@ -171,6 +171,18 @@ export async function setSubtotal(oderNum: number) {
     total += p.price * p.quantity;
   }
 
+  //set shipping to 0 if order too big
+  if(total>250){ 
+   const { data: shipdata, error: shiperror } = await supabaseAdmin
+    .from('orders')
+    .update({ shipping: 0 })
+    .eq('id', oderNum);
+
+  if (shiperror) {
+    throw new Error(`db error: ${shiperror.message}`);
+  }
+  }
+
   return total;
 }
 
