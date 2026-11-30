@@ -19,7 +19,6 @@ export async function GET() {
         unitPrice +
         '\n';
     }
-    // console.log('parttss========', JSON.stringify(parts, null, 2));
     return new Response(csv, {
       headers: {
         'Content-Type': 'text/csv',
