@@ -3,9 +3,6 @@ import { getAllWarehouse } from '@/server/services/inventory.service';
 export async function GET() {
   try {
     const parts = await getAllWarehouse();
-<<<<<<< HEAD
-    const csv = 'Part number, description, ';
-=======
 
     let csv = 'part number, description, available quantity, unit price \n';
     for (const part of parts) {
@@ -23,7 +20,6 @@ export async function GET() {
         '\n';
     }
     // console.log('parttss========', JSON.stringify(parts, null, 2));
->>>>>>> c637f54b (csv export feature works)
     return new Response(csv, {
       headers: {
         'Content-Type': 'text/csv',
