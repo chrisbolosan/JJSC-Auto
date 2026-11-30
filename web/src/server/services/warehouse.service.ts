@@ -18,7 +18,7 @@ export async function getWarehouseOrders(status: 'authorized' | 'shipped') {
     throw new Error(`db error: ${error.message}`);
   }
 
-  return (data ?? []).map((o) => {
+  const orders = (data ?? []).map((o) => {
     const customer = Array.isArray(o.customers) ? o.customers[0] : o.customers;
     return {
       id: o.id,
@@ -34,13 +34,28 @@ export async function getWarehouseOrders(status: 'authorized' | 'shipped') {
       ),
     };
   });
+
+  return status === 'authorized'
+    ? orders.filter((order) => order.item_count > 0)
+    : orders;
 }
 
 // Marks an order shipped and takes its parts out of inventory.
 // Only flips orders that are still 'authorized', so two workstations can't ship
 // (and email, and deduct stock for) the same order twice.
-// Returns the updated row, or null if the order was missing or already shipped.
 export async function markOrderShipped(id: number) {
+  const { count, error: countError } = await supabaseAdmin
+    .from('order_items')
+    .select('order_id', { count: 'exact', head: true })
+    .eq('order_id', id);
+
+  if (countError) {
+    throw new Error(`db error: ${countError.message}`);
+  }
+  if (!count) {
+    return 'no-items' as const;
+  }
+
   const { data, error } = await supabaseAdmin
     .from('orders')
     .update({ status: 'shipped', shipped_at: new Date().toISOString() })

@@ -2,6 +2,7 @@
 import Card from '@/components/Card';
 import defaultHomepage from './default_homepage.json';
 import Link from 'next/link';
+import SpinningWheel from '@/components/SpinningWheel';
 
 export default function Home() {
   return (
@@ -26,8 +27,8 @@ export default function Home() {
           <div className="hidden md:block">
             <div className="relative ml-auto aspect-square w-full max-w-sm">
               <div className="absolute inset-0 rotate-12 rounded-2xl bg-brand" />
-              <div className="absolute inset-4 flex items-center justify-center rounded-2xl bg-ink-light">
-                <span className="text-7xl font-black text-brand">JJSC</span>
+              <div className="absolute inset-4 flex items-center justify-center rounded-2xl bg-ink-light p-10">
+                <SpinningWheel />
               </div>
             </div>
           </div>
@@ -35,7 +36,7 @@ export default function Home() {
         <div className="h-2 bg-brand" />
       </section>
       <section>
-        <p className="text-sm font-semibold uppercase text-zinc-500">
+        <p className="text-sm font-semibold uppercase text-metal">
           Categories{' '}
         </p>
 

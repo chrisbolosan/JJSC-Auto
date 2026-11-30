@@ -1,6 +1,7 @@
 import 'server-only';
 import nodemailer from 'nodemailer';
 import { getOrderById } from './orderDetails.service';
+import { fixDecimal } from '@/lib/format';
 //https://nodemailer.com/smtp/well-known-services
 const user = process.env.GMAIL_USER;
 const pass = process.env.GMAIL_APP_PASSWORD;
@@ -22,16 +23,13 @@ export async function sendEmail(to: string, subject: string, text: string) {
   });
 }
 
-function money(n: number) {
-  return `$${Number(n).toFixed(2)}`;
-}
+const money = fixDecimal;
 
 export async function sendOrderConfirmation(orderId: number, to?: string) {
   const order = await getOrderById(orderId);
   if (!order) {
     return null;
   }
-  console.log('order object', order);
   const itemLines = order.items.map(
     (item) =>
       `  ${item.quantity} x ${item.description} (#${item.part_number}) @ ${money(item.price)} = ${money(item.line_total)}`,
@@ -39,7 +37,6 @@ export async function sendOrderConfirmation(orderId: number, to?: string) {
   if (itemLines.length === 0) {
     itemLines.push(` No items found in order.`);
   }
-  console.log('itemline', itemLines);
 
   const text = [
     `Hi ${order.customer.name},`,

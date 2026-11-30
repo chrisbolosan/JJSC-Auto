@@ -19,7 +19,7 @@ export default function Card({
   children,
 }: CardProps) {
   const card = (
-    <div className="card flex h-full flex-col overflow-hidden">
+    <div className="card relative flex h-full flex-col overflow-hidden">
       {showImage && (
         <div className="relative flex aspect-square items-center justify-center bg-surface text-sm text-metal">
           {image ? (
