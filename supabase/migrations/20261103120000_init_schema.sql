@@ -95,3 +95,6 @@ alter table public.orders enable row level security;
 alter table public.order_items enable row level security;
 alter table public.shipping_brackets enable row level security;
 alter table public.receiving_log enable row level security;
+--BANDAID FIX, generate keys from max value
+ALTER TABLE public.customers
+ALTER COLUMN id RESTART WITH 162;
