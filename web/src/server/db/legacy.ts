@@ -1,13 +1,25 @@
-import { supabaseAdmin } from './supabase';
-//per blackboard ERD
-export async function getAllParts() {
-  const { data, error } = await supabaseAdmin
-    .from('parts')
-    .select('number, description, price, weight, pictureURL')
-    .order('number');
+const LEGACY_API = process.env.LEGACY_API_URL;
+//helper
+export type LegacyPart = {
+  number: number;
+  description: string;
+  price: number;
+  weight: number;
+  pictureURL: string;
+};
+async function getLegacy<T>(path: string): Promise<T | null> {
+  const res = await fetch(`${LEGACY_API}/${path}`);
 
-  if (error) {
-    throw new Error(`legacy database error: ${error.message}`);
+  if (res.status === 404) {
+    return null;
   }
-  return data;
+  if (!res.ok) {
+    throw new Error(`legacy api connection issue: ${res.status}`);
+  }
+  return res.json();
+}
+
+export async function getAllParts(): Promise<LegacyPart[]> {
+  const parts = (await getLegacy<LegacyPart[]>('get_all_parts.php')) ?? [];
+  return parts.sort((a, b) => a.number - b.number);
 }
