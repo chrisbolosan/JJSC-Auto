@@ -95,4 +95,6 @@ export async function saveFinalOrder(orderNum) {
   sub.then((subtot) => {
     finalizeOrder(orderNum, subtot);
   });
+  await new Promise((resolve) => setTimeout(resolve, 2000));
+  //stall for 2 seconds to email properly
 }
