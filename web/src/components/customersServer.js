@@ -91,10 +91,8 @@ export async function saveSubTotal(orderNum) {
 }
 
 export async function saveFinalOrder(orderNum) {
-  let sub = saveSubTotal(orderNum);
-  sub.then((subtot) => {
-    finalizeOrder(orderNum, subtot);
-  });
-  await new Promise((resolve) => setTimeout(resolve, 2000));
+  let sub = await saveSubTotal(orderNum);
+  await finalizeOrder(orderNum, sub);
+  //await new Promise((resolve) => setTimeout(resolve, 2000));
   //stall for 2 seconds to email properly
 }

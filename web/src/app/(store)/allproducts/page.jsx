@@ -1,5 +1,4 @@
 import { Suspense } from 'react';
-import Link from 'next/link';
 import ProductCard from '@/components/ProductCard';
 import ProductFilters from '@/components/ProductFilters';
 import { getAllProducts } from '@/server/services/catalog.service';
@@ -66,14 +65,6 @@ async function ProductList({ searchParams }) {
 
   const allProducts = await getAllProducts();
 
-  const categories = [];
-  for (const p of allProducts) {
-    if (!categories.includes(p.category)) {
-      categories.push(p.category);
-    }
-  }
-  categories.sort();
-
   const products = allProducts.filter((p) => {
     const price = Number(p.price);
     if (category && p.category !== category) return false;
@@ -86,38 +77,8 @@ async function ProductList({ searchParams }) {
     products.sort((a, b) => Number(a.price) - Number(b.price));
   }
 
-  // Build a URL that keeps the current filters but changes the category.
-  const filterQuery = {};
-  if (inStockOnly) filterQuery.inStock = '1';
-  if (minPrice != null) filterQuery.minPrice = String(minPrice);
-  if (maxPrice != null) filterQuery.maxPrice = String(maxPrice);
-  if (sort) filterQuery.sort = sort;
-  const hrefFor = (query) => {
-    const qs = new URLSearchParams(query).toString();
-    return qs ? `/allproducts?${qs}` : '/allproducts';
-  };
-  const categoryHref = (c) =>
-    hrefFor(c ? { category: c, ...filterQuery } : filterQuery);
-
-  const capsule = (active) =>
-    `rounded-full border-2 px-4 py-1.5 text-sm font-bold uppercase tracking-wide transition-colors ${active ? `border-brand bg-brand text-ink` : 'border-line bg-white text-ink hover:border-ink'}`;
   return (
     <>
-      <nav aria-label="Categories" className="flex flex-wrap gap-2">
-        <Link href={categoryHref('')} className={capsule(!category)}>
-          All
-        </Link>
-        {categories.map((c) => (
-          <Link
-            key={c}
-            href={categoryHref(c)}
-            className={capsule(category === c)}
-          >
-            {c}
-          </Link>
-        ))}
-      </nav>
-
       <ProductFilters
         category={category}
         inStock={inStockOnly}
