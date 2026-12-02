@@ -1,5 +1,5 @@
 import { supabaseAdmin } from '../db/supabase';
-
+import { getPartByNumber } from '../db/legacy';
 export async function addOrder(
   custId: number,
   sub: number,
@@ -172,15 +172,15 @@ export async function setSubtotal(oderNum: number) {
   }
 
   //set shipping to 0 if order too big
-  if(total>250){ 
-   const { data: shipdata, error: shiperror } = await supabaseAdmin
-    .from('orders')
-    .update({ shipping: 0 })
-    .eq('id', oderNum);
+  if (total > 250) {
+    const { data: shipdata, error: shiperror } = await supabaseAdmin
+      .from('orders')
+      .update({ shipping: 0 })
+      .eq('id', oderNum);
 
-  if (shiperror) {
-    throw new Error(`db error: ${shiperror.message}`);
-  }
+    if (shiperror) {
+      throw new Error(`db error: ${shiperror.message}`);
+    }
   }
 
   return total;
@@ -219,16 +219,7 @@ export async function finalizeOrder(orderNum: number, subtotal: number) {
 }
 
 export async function indivPart(partNum: number) {
-  const { data, error } = await supabaseAdmin
-    .from('parts')
-    .select()
-    .eq('number', partNum)
-    .single();
-  //const val = data.find((item) => item.description);
-
-  if (error) {
-    throw new Error(`db error: ${error.message}`);
-  }
+  const data = await getPartByNumber(partNum);
   if (!data) {
     return null;
   }
