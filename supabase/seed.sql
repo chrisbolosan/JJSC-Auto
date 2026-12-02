@@ -164,7 +164,7 @@ insert into public.inventory(part_number) values
 (111), (112), (113), (114), (115), (116), (117), (118), (119), (120), 
 (121), (122), (123), (124), (125), (126), (127), (128), (129), (130), 
 (131), (132), (133), (134), (135), (136), (137), (138), (139), (140), 
-(141), (142), (143), (144), (145), (146), (147), (148), (149)
+(141), (142), (143), (144), (145), (146), (147), (148), (149);
 
 --insert into public.part_categories (part_number, category) values
 --  (123, 'Fluids'),
@@ -235,7 +235,7 @@ insert into public.customers(id, name, city, street, email) values
 (60,'American Souvenirs Inc','New Haven, CT','149 Spinnaker Dr.','2035557845'),
 (61,'Porto Imports Co.','Lisboa, Portugal','Estrada da saúde n. 58','(1) 356-5555'),
 (62,'Daedalus Designs Imports','Lille, France','184, chaussée de Tournai','20.16.1555'),
-(63,`La Corne D\'abondance, Co.`,'Paris, France','265, boulevard Charonne','(1) 42.34.2555'),
+(63,'La Corne D''abondance, Co.','Paris, France','265, boulevard Charonne','(1) 42.34.2555'),
 (64,'Cambridge Collectables Co.','Cambridge, MA','4658 Baden Av.','6175555555'),
 (65,'Gift Depot Inc.','Bridgewater, CT','25593 South Bay Ln.','2035552570'),
 (66,'Osaka Souveniers Co.','Kita-ku, Japan','1-6-20 Dojima','+81 06 6342 5555'),
@@ -263,14 +263,14 @@ insert into public.customers(id, name, city, street, email) values
 (88,'Messner Shopping Network','Frankfurt, Germany','Magazinweg 7','069-0555984'),
 (89,'Amica Models & Co.','Torino, Italy','Via Monte Bianco 34','011-4988555'),
 (90,'Lyon Souveniers','Paris, France','27 rue du Colonel Pierre Avia','+33 1 46 62 7555'),
-(91,'Auto Associés & Cie.','Versailles, France',`67, avenue de l\'Europe`,'30.59.8555'),
+(91,'Auto Associés & Cie.','Versailles, France','67, avenue de l''Europe','30.59.8555'),
 (92,'Toms Spezialitäten, Ltd','Köln, Germany','Mehrheimerstr. 369','0221-5554327'),
 (93,'Royal Canadian Collectables, Ltd.','Tsawassen, Canada','23 Tsawassen Blvd.','(604) 555-4555'),
 (94,'Franken Gifts, Co','München, Germany','Berliner Platz 43','089-0877555'),
-(95,`Anna\'s Decorations, Ltd`,'North Sydney, Australia','201 Miller Street','02 9936 8555'),
+(95,'Anna''s Decorations, Ltd','North Sydney, Australia','201 Miller Street','02 9936 8555'),
 (96,'Rovelli Gifts','Bergamo, Italy','Via Ludovico il Moro 22','035-640555'),
 (97,'Souveniers And Things Co.','Chatswood, Australia','Monitor Money Building','+61 2 9495 8555'),
-(98,`Marta\'s Replicas Co.`,'Cambridge, MA','39323 Spinnaker Dr.','6175558555'),
+(98,'Marta''s Replicas Co.','Cambridge, MA','39323 Spinnaker Dr.','6175558555'),
 (99,'BG&E Collectables','Fribourg, Switzerland','Rte des Arsenaux 41 ','+41 26 425 50 01'),
 (100,'Vida Sport, Ltd','Genève, Switzerland','Grenzacherweg 237','0897-034555'),
 (101,'Norway Gifts By Mail, Co.','Oslo, Norway  ','Drammensveien 126A','+47 2212 1555'),
@@ -289,10 +289,10 @@ insert into public.customers(id, name, city, street, email) values
 (114,'Cramer Spezialitäten, Ltd','Brandenburg, Germany','Maubelstr. 90','0555-09555'),
 (115,'Classic Gift Ideas, Inc','Philadelphia, PA','782 First Street','2155554695'),
 (116,'CAF Imports','Madrid, Spain','Merchants House','+34 913 728 555'),
-(117,`Men \'R\ US Retailers, Ltd.`,'Los Angeles, CA','6047 Douglas Av.','2155554369'),
+(117,'Men ''R US Retailers, Ltd.','Los Angeles, CA','6047 Douglas Av.','2155554369'),
 (118,'Asian Treasures, Inc.','Cork, Ireland','8 Johnstown Road','2967 555'),
 (119,'Marseille Mini Autos','Marseille, France','12, rue des Bouchers','91.24.4555'),
-(120,'Reims Collectables','Reims, France',`59 rue de l\'Abbaye`,'26.47.1555'),
+(120,'Reims Collectables','Reims, France','59 rue de l''Abbaye','26.47.1555'),
 (121,'SAR Distributors, Co','Hatfield, South Africa','1250 Pretorius Street','+27 21 550 3555'),
 (122,'GiftsForHim.com','Auckland, New Zealand','199 Great North Road','64-9-3763555'),
 (123,'Kommission Auto','Münster, Germany','Luisenstr. 48','0251-555259'),
@@ -300,11 +300,11 @@ insert into public.customers(id, name, city, street, email) values
 (125,'Online Diecast Creations Co.','Nashua, NH','2304 Long Airport Avenue','6035558647'),
 (126,'Lisboa Souveniers, Inc','Lisboa, Portugal','Jardim das rosas n. 32','(1) 354-2555'),
 (127,'Precious Collectables','Bern, Switzerland','Hauptstr. 29','0452-076555'),
-(128,'Collectables For Less Inc.','Brickhaven, MA','7825 Douglas Av.','6175558555'),
+(128,'Collectables For Less Inc.','Brickhaven, MA','7825 Douglas Av.','6175558556'),
 (129,'Royale Belge','Charleroi, Belgium','Boulevard Tirou, 255','(071) 23 67 2555'),
 (130,'Salzburg Collectables','Salzburg, Austria','Geislweg 14','6562-9555'),
 (131,'Cruz & Sons Co.','Makati City, Philippines','15 McCallum Street','+63 2 555 3587'),
-(132,`L\'ordine Souveniers`,'Reggio Emilia, Italy','Strada Provinciale 124','0522-556555'),
+(132,'L''ordine Souveniers','Reggio Emilia, Italy','Strada Provinciale 124','0522-556555'),
 (133,'Tokyo Collectables, Ltd','Minato-ku, Japan','2-2-8 Roppongi','+81 3 3584 0555'),
 (134,'Auto Canal+ Petit','Paris, France','25, rue Lauriston','(1) 47.55.6555'),
 (135,'Stuttgart Collectable Exchange','Stuttgart, Germany','Adenauerallee 900','0711-555361'),
@@ -333,7 +333,7 @@ insert into public.customers(id, name, city, street, email) values
 (158,'Signal Collectibles Ltd.','Brisbane, CA','2793 Furth Circle','4155554312'),
 (159,'Double Decker Gift Stores, Ltd','London, UK','120 Hanover Sq.','(171) 555-7555'),
 (160,'Diecast Collectables','Boston, MA','6251 Ingle Ln.','6175552555'),
-(161,`Kelly\'s Gift Shop`,'Auckland  , New Zealand',`Arenales 1938 3\'A\'`,'+64 9 5555500');
+(161,'Kelly''s Gift Shop','Auckland  , New Zealand','Arenales 1938 3''A','+64 9 5555500');
 
 --insert into public.orders (customer_id, status, total_weight, subtotal, shipping, total, auth_number, shipped_at)
 --select c.id, o.status, o.total_weight, o.subtotal, o.shipping, o.total, o.auth_number, o.shipped_at
