@@ -23,12 +23,15 @@
   --font-mono: var(--font-geist-mono);
 }
 
-/* @media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@theme {
+  --animate-tire: tire-rotate 6s linear infinite;
+
+  @keyframes tire-rotate {
+    to {
+      transform: rotate(360deg);
+    }
   }
-} */
+}
 
 body {
   background: var(--background);

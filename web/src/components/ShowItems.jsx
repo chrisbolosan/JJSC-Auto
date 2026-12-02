@@ -68,6 +68,7 @@ export default function ShowItems() {
   let total = 0;
   let weightT = 0;
   let defaultQuantity = 0;
+
   for (const p of partDat) {
     const quantity = Number(getItem(String(p.number))) || 0;
 
@@ -86,7 +87,8 @@ export default function ShowItems() {
       shipCharge = b.shipping_charge;
     }
   }
-
+  const freeShip = total > 250;
+  const shipping = freeShip ? 0 : Number(shipCharge);
   return (
     <div>
       <h2 className="mb-3 text-lg font-semibold">Order summary</h2>
@@ -125,12 +127,13 @@ export default function ShowItems() {
       </div>
       <div className="flex justify-between border-line">
         <span>Shipping:</span>
-        <span>{fixDecimal(shipCharge)}</span>
+
+        <span>{freeShip ? 'FREE' : fixDecimal(shipCharge)}</span>
       </div>
 
       <p className="mt-4 flex justify-between border-t border-line pt-2 font-semibold">
         <span>Total</span>
-        <span>{fixDecimal(total + Number(shipCharge))}</span>
+        <span>{fixDecimal(total + shipping)}</span>
       </p>
 
       <div className="mt-4">

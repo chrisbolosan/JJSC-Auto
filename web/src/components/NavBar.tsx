@@ -71,6 +71,11 @@ export default function NavBar({
             </li>
           ))}
         </ul>
+        <div id="promo" className="bg-brand p-4 text-ink rounded-xl mx-auto">
+          <p>
+            <strong>Free shipping on orders over $250</strong>
+          </p>
+        </div>
       </nav>
     </header>
   );
