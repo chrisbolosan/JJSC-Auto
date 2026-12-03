@@ -2,10 +2,10 @@
 
 ## Team Members
 
-- Jason Rosas
-- Sebastian Ibarra
-- Jorge Ruiz
-- Christopher Bolosan
+- Jason Rosas (Dondonello)
+- Sebastian Ibarra (Sai9413)
+- Jorge Ruiz (z2000466)
+- Christopher Bolosan(chrisbolosan)
 
 ## Assigned Project
 
