@@ -1,7 +1,7 @@
 'use client';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useState } from 'react';
+import { useState, useSyncExternalStore } from 'react';
 import { ShoppingCart } from 'lucide-react';
 type NavLink = { href: string; label: string };
 
@@ -11,6 +11,28 @@ type NavBarProps = {
   homeHREF?: string;
   showCart?: boolean;
 };
+
+// Total quantity of parts in the cart. Cart entries live in localStorage as
+// partNumber -> quantity; other keys (e.g. ORDER_ID) are ignored.
+function getCartCount() {
+  let count = 0;
+  for (let i = 0; i < window.localStorage.length; i++) {
+    const key = window.localStorage.key(i);
+    if (key === null || !/^\d+$/.test(key)) continue;
+    const qty = Number(window.localStorage.getItem(key));
+    if (Number.isFinite(qty) && qty > 0) count += qty;
+  }
+  return count;
+}
+
+function subscribeCart(callback: () => void) {
+  window.addEventListener('storage', callback);
+  return () => window.removeEventListener('storage', callback);
+}
+
+function useCartCount() {
+  return useSyncExternalStore(subscribeCart, getCartCount, () => 0);
+}
 
 const defaultLinks: NavLink[] = [{ href: '/allproducts', label: 'Shop Parts' }];
 
@@ -22,6 +44,7 @@ export default function NavBar({
 }: NavBarProps) {
   const pathName = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
+  const cartCount = useCartCount();
 
   function isActive(href: string) {
     return pathName === href || pathName.startsWith(`${href}/`);
@@ -45,11 +68,21 @@ export default function NavBar({
         {showCart && (
           <Link
             href="/checkout"
-            aria-label="Cart"
+            aria-label={`Cart, ${cartCount} ${cartCount === 1 ? 'item' : 'items'}`}
             title="Cart"
             className="rounded p-2 transition-colors hover:text-brand"
           >
-            <ShoppingCart size={24} aria-hidden="true" />
+            <span className="relative block">
+              <ShoppingCart size={24} aria-hidden="true" />
+              {cartCount > 0 && (
+                <span
+                  aria-hidden="true"
+                  className="absolute -right-2.5 -top-2.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-brand px-1 text-xs font-bold leading-none text-ink"
+                >
+                  {cartCount > 99 ? '99+' : cartCount}
+                </span>
+              )}
+            </span>
           </Link>
         )}
       </div>
