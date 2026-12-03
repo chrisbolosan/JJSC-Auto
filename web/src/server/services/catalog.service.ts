@@ -1,9 +1,6 @@
-//catalog api here
 import { supabaseAdmin } from '../db/supabase';
 import { getAllParts } from '../db/legacy';
 
-//https://supabase.com/docs/reference/javascript/initializing
-//parts form legacy, inventory and categories our DB
 export async function getAllProducts() {
   const parts = await getAllParts();
 

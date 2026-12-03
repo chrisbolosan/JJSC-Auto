@@ -2,7 +2,7 @@ import 'server-only';
 import nodemailer from 'nodemailer';
 import { getOrderById } from './orderDetails.service';
 import { fixDecimal } from '@/lib/format';
-//https://nodemailer.com/smtp/well-known-services
+
 const user = process.env.GMAIL_USER;
 const pass = process.env.GMAIL_APP_PASSWORD;
 
