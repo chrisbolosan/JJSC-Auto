@@ -1,6 +1,6 @@
 'use client';
-import Card from '@/components/Card';
-import defaultHomepage from './default_homepage.json';
+//import Card from '@/components/Card';
+//import defaultHomepage from './default_homepage.json';
 import Link from 'next/link';
 import SpinningWheel from '@/components/SpinningWheel';
 
@@ -35,6 +35,7 @@ export default function Home() {
         </div>
         <div className="h-2 bg-brand" />
       </section>
+      {/* 
       <section>
         <p className="text-sm font-semibold uppercase text-metal">
           Categories{' '}
@@ -51,6 +52,7 @@ export default function Home() {
           ))}
         </div>
       </section>
+      */}
     </main>
   );
 }
