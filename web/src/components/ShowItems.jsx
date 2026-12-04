@@ -15,9 +15,7 @@ import {
   getBrack,
   getCompareBrackets,
 } from './customersServer';
-import { useCallback } from 'react';
 import { fixDecimal } from '@/lib/format';
-//import { indivPart } from '@/server/services/order.service';
 
 export default function ShowItems() {
   const [partDat, setPartDat] = useState(null);

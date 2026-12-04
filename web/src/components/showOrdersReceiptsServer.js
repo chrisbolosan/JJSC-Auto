@@ -1,13 +1,7 @@
 'use server';
+import { getOrderById } from '@/server/services/orderDetails.service';
 
-import { addCustomer } from '@/server/services/customer.service';
-import { addOrder, addOrderItem, finalizeOrder, getShipBrack, getWeight, indivPart, setOrderShipping, setSubtotal, setTotalWeight } from '@/server/services/order.service';
-import { setItem } from '@/app/api/utils/localStorage'
-import SaveId from '@/components/SaveId'
-import {getOrderById} from '@/server/services/orderDetails.service'
-
-export async function getOrderDetails(orderID){
-    const order = await getOrderById(Number(orderID));
-    //const cust = order.customer_id;
-    return order;
+export async function getOrderDetails(orderID) {
+  const order = await getOrderById(Number(orderID));
+  return order;
 }
