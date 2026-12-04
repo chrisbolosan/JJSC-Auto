@@ -8,13 +8,7 @@ import {
   emptyCart,
 } from '@/app/api/utils/localStorage';
 import { useEffect } from 'react';
-import {
-  showIndiv,
-  showGroupIndiv,
-  saveWeight,
-  getBrack,
-  getCompareBrackets,
-} from './customersServer';
+import { showGroupIndiv, getCompareBrackets } from './customersServer';
 import { fixDecimal } from '@/lib/format';
 
 export default function ShowItems() {
@@ -74,7 +68,6 @@ export default function ShowItems() {
     weightT += Number(p.weight) * quantity;
     defaultQuantity += quantity;
   }
-  //weightState = weightT;
 
   let shipCharge = 0;
   for (const b of defaultQuantity > 0 ? brackDat : []) {
@@ -168,18 +161,7 @@ export default function ShowItems() {
     </div>
   );
 }
-/*
-{`${p.description} x ${getItem(String(p.number))}   $${(Number(p.price) * getItem(String(p.number))).toFixed(2)}`}
-<div>Total: {`$${Number(total) + Number(shipCharge)}`}</div>
-                        
-                        {items.map((p) => (
-                            <li key={p.id} className="flex justify-between py-2 text-sm">
-                                <span>{p.name} x 1</span>
-                                <span>${p.price.toFixed(2)}</span>
-                            </li>
-                        ))
-                        }
- */
+
 export async function itemName({ item }) {
   return (
     <div key={item}>
