@@ -13,7 +13,7 @@ import {
   setTotalWeight,
 } from '@/server/services/order.service';
 import { setItem } from '@/app/api/utils/localStorage';
-import SaveId from '@/components/SaveId';
+
 import { getAllBrackets } from '@/server/services/admin.service';
 import { getMultipleParts } from '@/server/db/legacy';
 
@@ -21,10 +21,7 @@ export async function saveCustomer(city, email, name, street, zip) {
   let id = await addCustomer(city, email, name, street, zip);
   let val = id.id;
 
-  //SaveId(val);
-  //setItem("ID", val); maybe worked
   return Number(val);
-  //return{ success: true};
 }
 
 export async function saveOrder(custId, sub, weight, ship, total, auth) {

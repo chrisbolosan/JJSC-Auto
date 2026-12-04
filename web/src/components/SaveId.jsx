@@ -1,9 +1,6 @@
-"use client";
-import {useState} from 'react';
-import { getFullCart, getItem, setItem } from '@/app/api/utils/localStorage'
-import { useEffect } from 'react';
-import ShowItems from './ShowItems';
+'use client';
+import { setItem } from '@/app/api/utils/localStorage';
 
-export default function SaveId({val}){
-    setItem("id", val);
+export default function SaveId({ val }) {
+  setItem('id', val);
 }
