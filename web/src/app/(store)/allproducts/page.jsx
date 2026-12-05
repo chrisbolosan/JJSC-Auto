@@ -6,6 +6,8 @@ import { getAllProducts } from '@/server/services/catalog.service';
 
 export const metadata = { title: 'All products' };
 
+const PAGE_SIZE = 8;
+
 export default function ProductsPage({ searchParams }) {
   return (
     <main>
@@ -78,6 +80,18 @@ async function ProductList({ searchParams }) {
     products.sort((a, b) => Number(a.price) - Number(b.price));
   }
 
+  const totalPages = Math.max(1, Math.ceil(products.length / PAGE_SIZE));
+  let page = Number(params.page) || 1;
+  if (page < 1) {
+    page = 1;
+  }
+  if (page > totalPages) {
+    page = totalPages;
+  }
+
+  const start = (page - 1) * PAGE_SIZE;
+  const pageProducts = products.slice(start, start + PAGE_SIZE);
+
   return (
     <>
       <ProductFilters
@@ -94,7 +108,7 @@ async function ProductList({ searchParams }) {
         <p className="mt-6 text-metal">No products match these filters.</p>
       ) : (
         <ul className="mt-4 grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4">
-          {products.map((p, index) => (
+          {pageProducts.map((p, index) => (
             <ProductCard key={p.number} product={p} eager={index < 4} />
           ))}
         </ul>

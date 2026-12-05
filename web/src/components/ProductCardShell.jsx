@@ -4,9 +4,13 @@ export default function ProductCardShell() {
   const children = [];
   for (let i = 0; i < PLACEHOLDER_COUNT; i++) {
     children.push(
-      <li key={i} className="card border border-amber-600 overflow-hidden">
+      <li key={i} className="card border animate-pulse overflow-hidden">
         <div className="aspect-square bg-surface" />
-        <div className="space-y-2 p-4"></div>
+        <div className="space-y-2 p-4">
+          <div className="h-4 w-3/4 rounded bg-surface" />
+          <div className="h-3 w-1/3 rounded bg-surface" />
+          <div className="h-5 w-1/4 rounded bg-surface" />
+        </div>
       </li>,
     );
   }
