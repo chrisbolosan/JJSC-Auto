@@ -16,7 +16,7 @@ export default function ProductCardShell() {
   }
 
   return (
-    <ul aria-label="Loading products" className="mt-4 grid-cols-4">
+    <ul aria-label="Loading products" className="mt-4 grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4">
       {children}
     </ul>
   );
