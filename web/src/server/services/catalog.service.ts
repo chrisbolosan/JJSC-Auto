@@ -2,27 +2,24 @@ import { supabaseAdmin } from '../db/supabase';
 import { getAllParts } from '../db/legacy';
 
 export async function getAllProducts() {
-  const parts = await getAllParts();
+  const [parts, quantity, categories] = await Promise.all([
+    getAllParts(),
+    supabaseAdmin.from('inventory').select('part_number, quantity'),
+    supabaseAdmin.from('part_categories').select('part_number, category'),
+  ]);
 
-  const { data: stock, error } = await supabaseAdmin
-    .from('inventory')
-    .select('part_number, quantity');
-
-  if (error) {
-    throw new Error(`db error: ${error.message}`);
+  if (quantity.error) {
+    throw new Error(`db error: ${quantity.error.message}`);
   }
-
-  const { data: categories, error: categoryError } = await supabaseAdmin
-    .from('part_categories')
-    .select('part_number, category');
-
-  if (categoryError) {
-    throw new Error(`db error: ${categoryError.message}`);
+  if (categories.error) {
+    throw new Error(`db error: ${categories.error.message}`);
   }
 
   return parts.map((part) => {
-    const stockRow = stock.find((s) => s.part_number === part.number);
-    const categoryRow = categories.find((c) => c.part_number === part.number);
+    const stockRow = quantity.data.find((s) => s.part_number === part.number);
+    const categoryRow = categories.data.find(
+      (c) => c.part_number === part.number,
+    );
 
     return {
       ...part,
