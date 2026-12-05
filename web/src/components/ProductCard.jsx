@@ -3,10 +3,15 @@ import UpdateItem from '@/components/UpdateItem';
 import GoToCart from '@/components/GoToCart';
 import { fixDecimal } from '@/lib/format';
 
-export default function ProductCard({ product }) {
+export default function ProductCard({ product, eager = false }) {
   return (
     <li>
-      <Card title={product.description} showImage image={product.pictureURL}>
+      <Card
+        title={product.description}
+        showImage
+        image={product.pictureURL}
+        eager={eager}
+      >
         <GoToCart itemName={String(product.number)} />
         <p className="text-sm text-metal">Part #{product.number}</p>
         <p className="mt-2 text-lg font-black text-ink">

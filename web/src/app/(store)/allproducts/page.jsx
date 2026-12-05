@@ -93,8 +93,8 @@ async function ProductList({ searchParams }) {
         <p className="mt-6 text-metal">No products match these filters.</p>
       ) : (
         <ul className="mt-4 grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4">
-          {products.map((p) => (
-            <ProductCard key={p.number} product={p} />
+          {products.map((p, index) => (
+            <ProductCard key={p.number} product={p} eager={index < 4} />
           ))}
         </ul>
       )}

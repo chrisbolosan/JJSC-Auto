@@ -7,6 +7,7 @@ type CardProps = {
   href?: string;
   showImage?: boolean;
   image?: string | null;
+  eager?: boolean;
   children?: React.ReactNode;
 };
 
@@ -16,6 +17,7 @@ export default function Card({
   href,
   showImage,
   image,
+  eager = false,
   children,
 }: CardProps) {
   const card = (
@@ -28,6 +30,7 @@ export default function Card({
               alt={title}
               fill
               unoptimized
+              loading={eager ? 'eager' : 'lazy'}
               className="object-contain p-2"
             />
           ) : (
