@@ -115,24 +115,29 @@ async function ProductList({ searchParams }) {
         </ul>
       )}
 
-      <nav>
-        {page > 1 ? (
-          <Link href={'/'}>Previous</Link>
-        ) : (
-          <span className="btn-secondary opacity-50">Previous</span>
-        )}
-        <span className="text-sm text-metal">
-          {' '}
-          Page {page} of {totalPages}
-        </span>
-        {page < totalPages ? (
-          <Link href={'/'} className="btn-secondary">
-            Next
-          </Link>
-        ) : (
-          <span className="btn-secondary opacity-50">Next</span>
-        )}
-      </nav>
+      {totalPages > 1 && (
+        <nav
+          id="product-pages-nav"
+          className="mt-8 flex items-center justify-center gap-4"
+        >
+          {page > 1 ? (
+            <Link href={'/'}>Previous</Link>
+          ) : (
+            <span className="btn-secondary opacity-50">Previous</span>
+          )}
+          <span className="text-sm text-metal">
+            {' '}
+            Page {page} of {totalPages}
+          </span>
+          {page < totalPages ? (
+            <Link href={'/'} className="btn-secondary">
+              Next
+            </Link>
+          ) : (
+            <span className="btn-secondary opacity-50">Next</span>
+          )}
+        </nav>
+      )}
     </>
   );
 }
