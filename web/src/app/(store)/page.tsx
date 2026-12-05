@@ -1,6 +1,4 @@
 'use client';
-//import Card from '@/components/Card';
-//import defaultHomepage from './default_homepage.json';
 import Link from 'next/link';
 import SpinningWheel from '@/components/SpinningWheel';
 
@@ -35,24 +33,6 @@ export default function Home() {
         </div>
         <div className="h-2 bg-brand" />
       </section>
-      {/* 
-      <section>
-        <p className="text-sm font-semibold uppercase text-metal">
-          Categories{' '}
-        </p>
-
-        <div className="mt-10 grid gap-4 sm:grid-cols-2">
-          {defaultHomepage.sections.map((section) => (
-            <Card
-              key={section.href}
-              href={section.href}
-              title={section.title}
-              description={section.description}
-            />
-          ))}
-        </div>
-      </section>
-      */}
     </main>
   );
 }

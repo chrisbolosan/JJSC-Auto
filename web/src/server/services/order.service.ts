@@ -110,51 +110,6 @@ export async function getShipBrack(weight: number) {
   return Number(data.shipping_charge);
 }
 
-/*
-export async function getTotalWeight(oderNum: number) {
-    const {data, error} = await supabaseAdmin
-    //part number not foreign key ??
-    .from('order_items')
-    .select(
-        `order_id,
-        part_number,
-        parts(number)`
-    )
-    .eq('order_id', oderNum);
-
-    if (error) {
-    throw new Error(`db error: ${error.message}`);
-    }
-
-
-     example
-    const {data: teste,} = await supabaseAdmin
-    //part number not foreign key ??
-    .from('order_items')
-    .select(
-        `order_id,
-        part_number,
-        orders(id, customer_id, subtotal)`
-    )
-    .eq('order_id', oderNum);
-    
-
-    
-    const {data: weightData, error: weightError} = await supabaseAdmin
-    .from('parts')
-    .select(
-        'weight'
-    )
-    
-    let total = 0;
-
-    for(const p of data){
-        total += p.part_number //change later
-    }
-    
-}
-*/
-
 export async function setSubtotal(oderNum: number) {
   const { data, error } = await supabaseAdmin
     .from('order_items')
