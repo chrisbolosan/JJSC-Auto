@@ -95,7 +95,13 @@ async function ProductList({ searchParams }) {
 
   function pageJump(pageNumber) {
     const queryParamLink = new URLSearchParams();
+    if (category) queryParamLink.set('category', category);
+    if (inStockOnly) queryParamLink.set('inStock', '1');
+    if (minPrice != null) queryParamLink.set('minPrice', minPrice);
+    if (maxPrice != null) queryParamLink.set('maxPrice', maxPrice);
+    if (sort) queryParamLink.set('sort', sort);
     queryParamLink.set('page', pageNumber);
+
     return `/allproducts?${queryParamLink.toString()}`;
   }
   return (
