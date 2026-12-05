@@ -3,6 +3,7 @@ import ProductCard from '@/components/ProductCard';
 import ProductCardShell from '@/components/ProductCardShell';
 import ProductFilters from '@/components/ProductFilters';
 import { getAllProducts } from '@/server/services/catalog.service';
+import Link from 'next/link';
 
 export const metadata = { title: 'All products' };
 
@@ -113,6 +114,25 @@ async function ProductList({ searchParams }) {
           ))}
         </ul>
       )}
+
+      <nav>
+        {page > 1 ? (
+          <Link href={'/'}>Previous</Link>
+        ) : (
+          <span className="btn-secondary opacity-50">Previous</span>
+        )}
+        <span className="text-sm text-metal">
+          {' '}
+          Page {page} of {totalPages}
+        </span>
+        {page < totalPages ? (
+          <Link href={'/'} className="btn-secondary">
+            Next
+          </Link>
+        ) : (
+          <span className="btn-secondary opacity-50">Next</span>
+        )}
+      </nav>
     </>
   );
 }
