@@ -93,6 +93,11 @@ async function ProductList({ searchParams }) {
   const start = (page - 1) * PAGE_SIZE;
   const pageProducts = products.slice(start, start + PAGE_SIZE);
 
+  function pageJump(pageNumber) {
+    const queryParamLink = new URLSearchParams();
+    queryParamLink.set('page', pageNumber);
+    return `/allproducts?${queryParamLink.toString()}`;
+  }
   return (
     <>
       <ProductFilters
@@ -121,7 +126,13 @@ async function ProductList({ searchParams }) {
           className="mt-8 flex items-center justify-center gap-4"
         >
           {page > 1 ? (
-            <Link href={'/'}>Previous</Link>
+            <Link
+              href={pageJump(page - 1)}
+              scroll={false}
+              className="btn-secondary"
+            >
+              Previous
+            </Link>
           ) : (
             <span className="btn-secondary opacity-50">Previous</span>
           )}
@@ -130,7 +141,11 @@ async function ProductList({ searchParams }) {
             Page {page} of {totalPages}
           </span>
           {page < totalPages ? (
-            <Link href={'/'} className="btn-secondary">
+            <Link
+              href={pageJump(page + 1)}
+              scroll={false}
+              className="btn-secondary"
+            >
               Next
             </Link>
           ) : (
