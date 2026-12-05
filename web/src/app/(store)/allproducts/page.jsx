@@ -1,5 +1,6 @@
 import { Suspense } from 'react';
 import ProductCard from '@/components/ProductCard';
+import ProductCardShell from '@/components/ProductCardShell';
 import ProductFilters from '@/components/ProductFilters';
 import { getAllProducts } from '@/server/services/catalog.service';
 
@@ -19,7 +20,7 @@ export default function ProductsPage({ searchParams }) {
             </h1>
           </div>
 
-          <Suspense fallback={<p className="mt-4">Loading products...</p>}>
+          <Suspense fallback={<ProductCardShell />}>
             <ProductList searchParams={searchParams} />
           </Suspense>
         </div>
