@@ -18,6 +18,7 @@ added db connectivity to the page
 'use client';
 import { useEffect, useMemo, useState } from 'react';
 import { lowStockTrack } from '@/lib/stock';
+import LowStockAlert from '@/components/LowStockAlert';
 
 export type WarehouseData = {
   number: number;
@@ -61,6 +62,8 @@ export default function WarehousePage() {
   const visible =
     category === 'all' ? items : items.filter((i) => i.category === category);
 
+  const lowStockItems = items.filter((i) => lowStockTrack(i.quantity));
+
   return (
     <section>
       <div className="container page">
@@ -92,6 +95,8 @@ export default function WarehousePage() {
 
         {!loading && !error && (
           <>
+            <LowStockAlert items={lowStockItems} />
+
             <p className="mt-4 text-sm text-metal">{visible.length} items</p>
 
             {visible.length === 0 ? (
