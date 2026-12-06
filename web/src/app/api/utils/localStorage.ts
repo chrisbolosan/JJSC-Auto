@@ -50,8 +50,6 @@ export function emptyCart(){
 }
 
 export function getFullCart(){
-    //try{
-    //let cart = [];
     const cart = [];
 
     if (typeof window !== 'undefined'){
@@ -63,16 +61,10 @@ export function getFullCart(){
 
         if(qty>0 && !isNaN(parseInt(String(k)))){
             cart.push(Number(k));
-            //just to have a simple space, remove later
-            //cart.push(" ");
         }
     }
 
     }
 
-    
     return cart;
-
-    //}catch(error){
-    //}
 }

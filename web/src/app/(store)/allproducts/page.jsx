@@ -1,9 +1,13 @@
 import { Suspense } from 'react';
 import ProductCard from '@/components/ProductCard';
+import ProductCardShell from '@/components/ProductCardShell';
 import ProductFilters from '@/components/ProductFilters';
 import { getAllProducts } from '@/server/services/catalog.service';
+import Link from 'next/link';
 
 export const metadata = { title: 'All products' };
+
+const PAGE_SIZE = 8;
 
 export default function ProductsPage({ searchParams }) {
   return (
@@ -19,7 +23,7 @@ export default function ProductsPage({ searchParams }) {
             </h1>
           </div>
 
-          <Suspense fallback={<p className="mt-4">Loading products...</p>}>
+          <Suspense fallback={<ProductCardShell />}>
             <ProductList searchParams={searchParams} />
           </Suspense>
         </div>
@@ -77,6 +81,29 @@ async function ProductList({ searchParams }) {
     products.sort((a, b) => Number(a.price) - Number(b.price));
   }
 
+  const totalPages = Math.max(1, Math.ceil(products.length / PAGE_SIZE));
+  let page = Number(params.page) || 1;
+  if (page < 1) {
+    page = 1;
+  }
+  if (page > totalPages) {
+    page = totalPages;
+  }
+
+  const start = (page - 1) * PAGE_SIZE;
+  const pageProducts = products.slice(start, start + PAGE_SIZE);
+
+  function pageJump(pageNumber) {
+    const queryParamLink = new URLSearchParams();
+    if (category) queryParamLink.set('category', category);
+    if (inStockOnly) queryParamLink.set('inStock', '1');
+    if (minPrice != null) queryParamLink.set('minPrice', minPrice);
+    if (maxPrice != null) queryParamLink.set('maxPrice', maxPrice);
+    if (sort) queryParamLink.set('sort', sort);
+    queryParamLink.set('page', pageNumber);
+
+    return `/allproducts?${queryParamLink.toString()}`;
+  }
   return (
     <>
       <ProductFilters
@@ -93,10 +120,44 @@ async function ProductList({ searchParams }) {
         <p className="mt-6 text-metal">No products match these filters.</p>
       ) : (
         <ul className="mt-4 grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4">
-          {products.map((p) => (
-            <ProductCard key={p.number} product={p} />
+          {pageProducts.map((p, index) => (
+            <ProductCard key={p.number} product={p} eager={index < 4} />
           ))}
         </ul>
+      )}
+
+      {totalPages > 1 && (
+        <nav
+          id="product-pages-nav"
+          className="mt-8 flex items-center justify-center gap-4"
+        >
+          {page > 1 ? (
+            <Link
+              href={pageJump(page - 1)}
+              scroll={false}
+              className="btn-secondary"
+            >
+              Previous
+            </Link>
+          ) : (
+            <span className="btn-secondary opacity-50">Previous</span>
+          )}
+          <span className="text-sm text-metal">
+            {' '}
+            Page {page} of {totalPages}
+          </span>
+          {page < totalPages ? (
+            <Link
+              href={pageJump(page + 1)}
+              scroll={false}
+              className="btn-secondary"
+            >
+              Next
+            </Link>
+          ) : (
+            <span className="btn-secondary opacity-50">Next</span>
+          )}
+        </nav>
       )}
     </>
   );
