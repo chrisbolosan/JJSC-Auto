@@ -17,6 +17,7 @@ added db connectivity to the page
 */
 'use client';
 import { useEffect, useMemo, useState } from 'react';
+import { lowStockTrack } from '@/lib/stock';
 
 export type WarehouseData = {
   number: number;
@@ -27,10 +28,9 @@ export type WarehouseData = {
   category: string;
 };
 
-// Shows a status label: 0 = out of stock, 5 or less = low stock
 function stockStatus(quantity: number): string {
   if (quantity === 0) return 'Out of stock';
-  if (quantity <= 5) return 'Low stock';
+  if (lowStockTrack(quantity)) return 'Low stock';
   return 'In stock';
 }
 
