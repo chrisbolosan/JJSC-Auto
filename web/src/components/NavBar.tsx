@@ -10,10 +10,9 @@ type NavBarProps = {
   links?: NavLink[];
   homeHREF?: string;
   showCart?: boolean;
+  showPromo?: boolean;
 };
 
-// Total quantity of parts in the cart. Cart entries live in localStorage as
-// partNumber -> quantity; other keys (e.g. ORDER_ID) are ignored.
 function getCartCount() {
   let count = 0;
   for (let i = 0; i < window.localStorage.length; i++) {
@@ -41,6 +40,7 @@ export default function NavBar({
   links = defaultLinks,
   homeHREF = '/',
   showCart = true,
+  showPromo = true,
 }: NavBarProps) {
   const pathName = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
@@ -104,11 +104,13 @@ export default function NavBar({
             </li>
           ))}
         </ul>
-        <div id="promo" className="bg-brand p-4 text-ink rounded-xl mx-auto">
-          <p>
-            <strong>Free shipping on orders over $250</strong>
-          </p>
-        </div>
+        {showPromo && (
+          <div id="promo" className="bg-brand p-4 text-ink rounded-xl mx-auto">
+            <p>
+              <strong>Free shipping on orders over $250</strong>
+            </p>
+          </div>
+        )}
       </nav>
     </header>
   );

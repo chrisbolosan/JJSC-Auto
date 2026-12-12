@@ -21,6 +21,7 @@ export default function StaffLayout({ children }: LayoutProps<'/'>) {
           links={staffDestinations}
           homeHREF="/staff"
           showCart={false}
+          showPromo={false}
         />
       </Suspense>
       <div className="flex-1">{children}</div>
