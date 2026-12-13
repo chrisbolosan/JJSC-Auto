@@ -1,44 +1,31 @@
-import {
-  sendOrderConfirmation,
-  sendOrderShipped,
-} from '@/server/services/email.service';
+import { sendOrderConfirmation } from '@/server/services/email.service';
 
 export async function POST(request: Request) {
   try {
-    const { type, orderId, customerInbox } = await request.json();
-    const myInbox = process.env.GMAIL_USER ?? '';
+    const { type, orderId } = await request.json();
 
-    if (type === 'confirmation') {
-      const id = Number(orderId);
-      if (!Number.isInteger(id) || id <= 0) {
-        return Response.json(
-          { error: 'order id must be a number' },
-          { status: 400 },
-        );
-      }
-      const sentTo = await sendOrderConfirmation(id, customerInbox);
-      if (!sentTo) {
-        return Response.json(
-          { error: `order ${id} not found` },
-          { status: 404 },
-        );
-      }
-      return Response.json({
-        message: `Sent order #${id} confirmation to our gmail`,
-      });
+    if (type !== 'confirmation') {
+      return Response.json(
+        { error: 'only confirmation email can be sent' },
+        { status: 400 },
+      );
     }
 
-    if (type === 'shipped') {
-      await sendOrderShipped(myInbox, 1001);
-      return Response.json({ message: 'Sent shipped email to our gmail' });
+    const id = Number(orderId);
+    if (!Number.isInteger(id) || id <= 0) {
+      return Response.json(
+        { error: 'order ID must be a number' },
+        { status: 400 },
+      );
     }
 
-    return Response.json(
-      { error: 'not shipping or confirmation' },
-      { status: 400 },
-    );
+    const sentTo = await sendOrderConfirmation(id);
+    if (!sentTo) {
+      return Response.json({ error: `order ${id} not found` }, { status: 404 });
+    }
+    return Response.json({ message: `Sent order #${id} confirmation` });
   } catch (error) {
-    const message = error instanceof Error ? error.message : 'Email failed';
-    return Response.json({ error: message }, { status: 500 });
+    console.error('checkout email failed', error);
+    return Response.json({ error: 'Email failed' }, { status: 500 });
   }
 }

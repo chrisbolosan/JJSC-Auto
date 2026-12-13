@@ -76,26 +76,25 @@ function fixParts(
 
 export async function getAllParts(): Promise<LegacyPart[]> {
   try {
+    const parts = await getBackupParts();
+    return parts;
+  } catch (error) {
+    console.log('supabase getAllParts failed, trying legacy', error);
     const parts = (await getLegacy<LegacyPart[]>('get_all_parts.php')) ?? [];
     return parts.sort((a, b) => a.number - b.number);
-  } catch (error) {
-    console.log('legacy getallparts api down, now using backup', error);
-    return getBackupParts();
   }
 }
 
 export async function getPartByNumber(number: number) {
   try {
-    return await getLegacy<LegacyPart>(
-      `get_part_by_number.php?number=${number}`,
-    );
-  } catch (error) {
-    console.log('legacy getPartByNumber api down, using backup', error);
     const parts = await getBackupPartsByNumbers([number]);
     if (parts.length === 0) {
       return null;
     }
     return parts[0];
+  } catch (error) {
+    console.log('supabase getPartByNumber failed, trying legacy', error);
+    return getLegacy<LegacyPart>(`get_part_by_number.php?number=${number}`);
   }
 }
 
@@ -106,17 +105,15 @@ export async function getMultipleParts(
     return [];
   }
   try {
+    const parts = await getBackupPartsByNumbers(numbers);
+    return parts;
+  } catch (error) {
+    console.log('supabase getMultipleParts failed, trying legacy', error);
     const partsList = numbers.join(',');
     return (
       (await getLegacy<LegacyPart[]>(
         `get_multiple_parts.php?numbers=${partsList}`,
       )) ?? []
     );
-  } catch (error) {
-    console.log(
-      'legacy getMultipleParts api issue endpoint; now using backup',
-      error,
-    );
-    return getBackupPartsByNumbers(numbers);
   }
 }
