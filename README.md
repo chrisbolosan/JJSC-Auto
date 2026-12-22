@@ -1,3 +1,14 @@
+> **Academic origin:** Built as the team project for CSCI 467
+> (Software Engineering) at Northern Illinois University, Fall 2026.
+> The graded submission is preserved within the following tag
+> [`v1.0-graded`](https://github.com/chrisbolosan/JJSC-Auto/tree/v1.0-graded).
+> Commits after that tag are post-semester portfolio work were not part of the graded submission.
+>
+> **Academic integrity:** This repository is public for portfolio purposes.
+> Students currently enrolled in CSCI 467 or similar courses should not
+> copy or submit any part of it as their own work. Contribution history
+> for each team member is available in the commit logs.
+
 # Team JJSC
 
 ## Team Members
