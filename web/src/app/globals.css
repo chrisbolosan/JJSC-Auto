@@ -23,16 +23,6 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@theme {
-  --animate-tire: tire-rotate 6s linear infinite;
-
-  @keyframes tire-rotate {
-    to {
-      transform: rotate(360deg);
-    }
-  }
-}
-
 body {
   background: var(--background);
   color: var(--foreground);
