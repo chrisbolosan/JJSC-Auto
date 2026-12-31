@@ -166,12 +166,41 @@ insert into public.inventory(part_number) values
 (131), (132), (133), (134), (135), (136), (137), (138), (139), (140), 
 (141), (142), (143), (144), (145), (146), (147), (148), (149);
 
---insert into public.part_categories (part_number, category) values
---  (123, 'Fluids'),
---  (124, 'Fluids'),
---  (125, 'Brakes'),
---  (126, 'Filters'),
---  (127, 'Batteries');
+insert into public.part_categories (part_number, category) values
+  (3, 'Engine'), (7, 'Engine'), (8, 'Engine'), (9, 'Engine'),
+  (1, 'Exterior'), (2, 'Exterior'), (10, 'Exterior'), (13, 'Exterior'), (14, 'Exterior'),
+  (5, 'Interior'), (6, 'Interior'), (11, 'Interior'), (12, 'Interior'), (18, 'Interior'),
+  (19, 'Interior'), (20, 'Interior'), (21, 'Interior'),
+  (23, 'Electronics'), (24, 'Electronics'), (25, 'Electronics'), (27, 'Electronics'), (28, 'Electronics'),
+  (30, 'Electronics'), (31, 'Electronics'),
+  (15, 'Accessories'), (16, 'Accessories'), (17, 'Accessories'), (22, 'Accessories'), (26, 'Accessories'),
+  (41, 'Model Toys'), (44, 'Model Toys'), (45, 'Model Toys'), (46, 'Model Toys'), (47, 'Model Toys'),
+  (50, 'Model Toys'), (51, 'Model Toys'), (52, 'Model Toys'), (53, 'Model Toys'), (55, 'Model Toys'),
+  (57, 'Model Toys'), (58, 'Model Toys'), (59, 'Model Toys'), (60, 'Model Toys'), (62, 'Model Toys'),
+  (63, 'Model Toys'), (64, 'Model Toys'), (65, 'Model Toys'), (66, 'Model Toys'), (68, 'Model Toys'),
+  (72, 'Model Toys'), (73, 'Model Toys'), (74, 'Model Toys'), (75, 'Model Toys'), (77, 'Model Toys'),
+  (78, 'Model Toys'), (79, 'Model Toys'), (80, 'Model Toys'), (82, 'Model Toys'), (83, 'Model Toys'),
+  (84, 'Model Toys'), (85, 'Model Toys'), (87, 'Model Toys'), (88, 'Model Toys'), (89, 'Model Toys'),
+  (90, 'Model Toys'), (92, 'Model Toys'), (93, 'Model Toys'), (94, 'Model Toys'), (95, 'Model Toys'),
+  (96, 'Model Toys'), (98, 'Model Toys'), (100, 'Model Toys'), (103, 'Model Toys'), (106, 'Model Toys'),
+  (107, 'Model Toys'), (109, 'Model Toys'), (110, 'Model Toys'), (111, 'Model Toys'), (112, 'Model Toys'),
+  (113, 'Model Toys'), (114, 'Model Toys'), (115, 'Model Toys'), (116, 'Model Toys'), (117, 'Model Toys'),
+  (119, 'Model Toys'), (120, 'Model Toys'), (121, 'Model Toys'), (123, 'Model Toys'), (130, 'Model Toys'),
+  (132, 'Model Toys'), (142, 'Model Toys'),
+  (48, 'Model Toys'), (54, 'Model Toys'), (56, 'Model Toys'), (67, 'Model Toys'), (69, 'Model Toys'),
+  (91, 'Model Toys'), (104, 'Model Toys'), (124, 'Model Toys'), (127, 'Model Toys'), (129, 'Model Toys'),
+  (133, 'Model Toys'),
+  (40, 'Model Toys'), (42, 'Model Toys'), (43, 'Model Toys'), (49, 'Model Toys'), (71, 'Model Toys'),
+  (86, 'Model Toys'), (97, 'Model Toys'), (101, 'Model Toys'), (105, 'Model Toys'), (125, 'Model Toys'),
+  (126, 'Model Toys'), (131, 'Model Toys'), (135, 'Model Toys'),
+  (61, 'Model Toys'), (70, 'Model Toys'), (99, 'Model Toys'), (108, 'Model Toys'), (118, 'Model Toys'),
+  (122, 'Model Toys'), (137, 'Model Toys'), (140, 'Model Toys'), (143, 'Model Toys'), (144, 'Model Toys'),
+  (147, 'Model Toys'), (148, 'Model Toys'),
+  (76, 'Model Toys'), (102, 'Model Toys'), (136, 'Model Toys'), (138, 'Model Toys'), (139, 'Model Toys'),
+  (141, 'Model Toys'), (145, 'Model Toys'), (146, 'Model Toys'), (149, 'Model Toys'),
+  (81, 'Model Toys'), (128, 'Model Toys'), (134, 'Model Toys'),
+  (4, 'Other'), (33, 'Other')
+on conflict (part_number) do update set category = excluded.category;
 
 insert into public.shipping_brackets (min_weight, max_weight, shipping_charge) values
   (0, 10, 5.00),
